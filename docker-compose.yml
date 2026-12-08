@@ -1,0 +1,36 @@
+services:
+  backend:
+    build:
+      context: ./Backend
+      dockerfile: Dockerfile
+    container_name: movie-watchlist-backend
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      NODE_ENV: production
+      PORT: 8000
+    ports:
+      - "8000:8000"
+    networks:
+      - movie-watchlist-network
+
+  frontend:
+    build:
+      context: ./Frontend
+      dockerfile: Dockerfile
+      args:
+        VITE_BACKEND_API_URL: http://localhost:8000/api
+        VITE_TMDB_API_KEY: ${VITE_TMDB_API_KEY}
+    container_name: movie-watchlist-frontend
+    restart: unless-stopped
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+    networks:
+      - movie-watchlist-network
+
+networks:
+  movie-watchlist-network:
+    driver: bridge

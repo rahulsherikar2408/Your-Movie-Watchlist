@@ -144,7 +144,7 @@ Movie Watchlist/
 3. Create a `.env` file in the `Frontend` folder with your TMDB API key:
    ```env
    VITE_TMDB_API_KEY=your_tmdb_api_key_here
-   VITE_API_BASE_URL=http://localhost:8000/api
+   VITE_BACKEND_API_URL=http://localhost:8000/api
    ```
 4. Start the Vite development server:
    ```bash
