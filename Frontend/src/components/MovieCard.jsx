@@ -80,7 +80,7 @@ function MovieCard({
   return (
     <div
       onClick={handleCardClick}
-      className="group relative flex aspect-[2/3] w-full cursor-pointer flex-col justify-between overflow-hidden rounded-2xl bg-gray-900 shadow-md transition-all duration-300 hover:-translate-y-1.5 hover:shadow-2xl border border-gray-800/40"
+      className="group relative flex aspect-[2/3] w-full cursor-pointer flex-col justify-between overflow-hidden rounded-2xl bg-gray-100 shadow-md ring-1 ring-black/10 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-2xl hover:ring-black/20"
     >
       {/* Poster Image or Placeholder */}
       {posterUrl ? (

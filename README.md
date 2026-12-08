@@ -34,6 +34,10 @@ A full-stack, responsive web application for discovering trending films and tele
 - **Authentication:** JSON Web Tokens (JWT), [Bcrypt.js](https://github.com/dcodeIO/bcrypt.js)
 - **Middleware:** CORS, Cookie Parser, Express JSON body parsing, centralized error handling
 
+### DevOps & Deployment
+- **Containerization:** [Docker](https://www.docker.com/) & Docker Compose (`Dockerfile`, `docker-compose.yml`, Nginx for static frontend serving)
+- **Cloud Hosting:** [Vercel](https://vercel.com/) multi-service deployment (`vercel.json` routing `/api/*` to the containerized Node.js backend and `/*` to the Vite frontend)
+
 ---
 
 ## 📁 Project Structure
@@ -58,6 +62,8 @@ Movie Watchlist/
 │   │   ├── commentRoutes.js      # /api/movies/:id/comments & /api/comments/:id
 │   │   ├── healthRoutes.js       # /api/health check
 │   │   └── watchlistRoutes.js    # /api/watchlist routes
+│   ├── Dockerfile                # Backend Docker image
+│   ├── Dockerfile.vercel         # Backend Docker image for Vercel Services
 │   ├── index.js                  # Express server entry point
 │   └── package.json
 │
@@ -74,7 +80,8 @@ Movie Watchlist/
 │   │   │   ├── Pagination.jsx    # Rounded pill pagination controls
 │   │   │   └── Watchlist.jsx     # Dual-view watchlist (Table & Grid) with stats
 │   │   ├── context/
-│   │   │   ├── AuthContext.jsx   # Authentication context & state management
+│   │   │   ├── authContext.js    # Auth context definition & useAuth hook
+│   │   │   ├── AuthContext.jsx   # Authentication provider & state management
 │   │   │   └── ToastContext.jsx  # Toastr notifications provider & hook
 │   │   ├── redux/
 │   │   │   ├── store.js          # Redux Toolkit store
@@ -89,10 +96,15 @@ Movie Watchlist/
 │   │   ├── App.jsx               # App routing and layout root
 │   │   ├── index.css             # Tailwind v4 directives & typography
 │   │   └── main.jsx              # React root render
+│   ├── Dockerfile                # Frontend multi-stage Nginx Docker image
+│   ├── Dockerfile.vercel         # Frontend Docker image (optional)
+│   ├── nginx.conf                # Nginx SPA & caching configuration
 │   ├── index.html
 │   ├── package.json
 │   └── vite.config.js
 │
+├── docker-compose.yml            # Multi-container local orchestration
+├── vercel.json                   # Vercel multi-service & rewrite configuration
 └── README.md
 ```
 
@@ -151,6 +163,32 @@ Movie Watchlist/
    npm run dev
    ```
    *The client will start at `http://localhost:5173`.*
+
+### 4. Running with Docker Compose
+1. Create a `.env` file in the root directory containing:
+   ```env
+   MONGODB_URL=mongodb+srv://<username>:<password>@cluster0.mongodb.net/moviewatchlist?retryWrites=true&w=majority
+   JWT_SECRET=your_jwt_secret_key_here
+   VITE_TMDB_API_KEY=your_tmdb_api_key_here
+   ```
+2. Build and start both containers:
+   ```bash
+   docker compose up --build
+   ```
+   *Frontend will be available at `http://localhost:3000` and Backend at `http://localhost:8000`.*
+
+---
+
+### 5. Deploying on Vercel
+The root `vercel.json` configures a multi-service deployment:
+- **Frontend:** Built natively with Vite (`Frontend/`).
+- **Backend:** Containerized Node.js service (`Backend/Dockerfile.vercel`), with `/api/*` requests rewritten to the backend service.
+
+Configure the following Environment Variables in **Vercel Project Settings → Environment Variables** before deploying:
+- `VITE_TMDB_API_KEY`
+- `MONGODB_URL`
+- `JWT_SECRET`
+- `NODE_ENV=production`
 
 ---
 
